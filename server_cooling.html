@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Julien's Portfolio</title>
+  <style>
+    :root{
+      --bg:#fff;        /* switched to white background */
+      --fg:#000;        /* switched to black text */
+      --muted:rgba(0,0,0,.72);
+      --accent:#ff2d55;
+    }
+    html,body{
+      margin:0;
+      background:var(--bg);
+      color:var(--fg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      scroll-behavior:smooth;
+      overflow-x:hidden
+    }
+
+    /* Aurora background with subtle red/magenta tones */
+    #aurora{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(45% 45% at 30% 40%, hsla(340,90%,55%,0.2), transparent 70%),
+        radial-gradient(40% 40% at 70% 60%, hsla(320,90%,60%,0.15), transparent 70%),
+        radial-gradient(50% 50% at 50% 80%, hsla(350,100%,65%,0.18), transparent 70%);
+        background-blend-mode: screen; /* blend softly over white */
+      filter:saturate(230%);
+      transition:background 1s ease, filter 1s ease;
+    }
+
+    .edge-fade{position:fixed;left:0;right:0;height:14vh;z-index:5;pointer-events:none}
+    .edge-fade.top{top:0;background:linear-gradient(to bottom,#fff,rgba(255,255,255,0))}
+    .edge-fade.bot{bottom:0;background:linear-gradient(to top,#fff,rgba(255,255,255,0))}
+
+    header{
+      position:sticky;top:0;z-index:10;
+      backdrop-filter:blur(10px) saturate(120%);
+      -webkit-backdrop-filter:blur(10px) saturate(120%);
+      background:linear-gradient(to bottom,rgba(255,255,255,.85),rgba(255,255,255,.6) 60%,rgba(255,255,255,0));
+      border-bottom:1px solid rgba(0,0,0,.08)
+    }
+    .nav{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px}
+    .brand{font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:.4px}
+    .links{display:flex;gap:10px;flex-wrap:wrap}
+    .links a{
+      color:#000;
+      text-decoration:none;
+      border:1px solid rgba(0,0,0,.16);
+      background:rgba(0,0,0,.06);
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:14px;
+      transition:transform .2s,border-color .2s,background .2s
+    }
+    .links a:hover{transform:translateY(-1px);border-color:rgba(0,0,0,.28)}
+    .links a.active{
+      background:#000;
+      color:#fff;
+      border-color:#000;
+      cursor:default;
+    }
+    .links a.active:hover{
+      transform:none;
+      border-color:#000;
+    }
+
+    main{max-width:1000px;margin:0 auto;padding:40px 20px 120px}
+    .hero{text-align:center;padding:60px 0 40px}
+    .hero h1{margin:0 0 12px;font-size:clamp(34px,6vw,66px);font-weight:900;letter-spacing:-.02em;
+      text-shadow:0 10px 40px rgba(255,45,85,.15)}
+    .hero p{margin:0 auto;max-width:760px;color:var(--muted);font-size:clamp(14px,2.1vw,18px)}
+
+    section.section{margin:56px 0;padding:28px 0;border-top:1px solid rgba(0,0,0,.08)}
+    section.section:first-of-type{border-top:none}
+    .section h2{margin:0 0 10px;font-size:clamp(20px,3.5vw,30px)}
+    .section p{color:var(--muted);line-height:1.7;margin:10px 0}
+    .figure{margin:18px 0;border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+    .figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    .reveal.is-dim{opacity:.15}
+
+    .footer-note{margin-top:70px;text-align:center;color:rgba(0,0,0,.55);font-size:13px}
+  </style>
+</head>
+<body>
+  <div id="aurora"></div>
+  <div class="edge-fade top"></div>
+  <div class="edge-fade bot"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">Julien's Portfolio</div>
+      <nav class="links" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="server_cooling.html" class="active">Server Cooling Optimization</a>
+        <a href="robotic_arm.html">Robotic Arm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Server Cooling Optimization</h1>
+      <p>The main objective of this project was to gain practical experience in sheet metal design and computational fluid dynamics (CFD). CFD tools were used to guide design modifications and optimize the thermal performance of a server enclosure for electronic cooling applications.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Overview & Initial Design</h2>
+      <p class="reveal">This project was carried out using SolidWorks sheet metal design tools in combination with its integrated Flow Simulation module. The focus was on analyzing heat transfer and airflow management inside a server unit, with the ultimate goal of improving CPU cooling efficiency. <br> The photo below shows the initial design and flow simulation results.</p>
+      <div class="figure reveal"><img src="server_initial_sim.png" alt="initial simulation"/></div>
+      <p class="reveal">The first flow simulation was conducted with CPUs modeled as 100 W heat sources.The results showed extremely high steady-state CPU temperatures, exceeding 260 °C. The main cause was that the cooling air was bypassing the heat sinks rather than being forced through the fin structure. This highlighted the need to redesign airflow management and improve fan placement.</p>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Redesign</h2>
+      <p class="reveal">To address the initial shortcomings, a new fan layout was tested.
+        The design used only four fans, but the CPUs were positioned closer to the airflow path.
+        The heat sink fin orientation was adjusted to channel air more effectively through the heat sink, instead of around it.
+        This configuration aimed to ensure that a larger portion of the fan-driven air passed directly through the fin structures, thereby improving cooling performance
+      <br> The CFD results below show the airflow through the case for the new fan and CPU layout.</p>
+      <div class="figure reveal"><img src="server_redesign_airflow.png" alt="Goal placeholder"/></div>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Final Flow Simulation</h2>
+      <p class="reveal">A final thermal simulation was carried out with one CPU and its heat sink under a heat load of 100W.
+      </p>
+      <div class="figure reveal"><img src="server_redesign_sim.png" alt="Background placeholder"/></div>
+      <p class="reveal">The analysis predicted a maximum CPU temperature of 69.23 °C, a substantial improvement compared to the initial 260 °C results, and in the typical range for CPU operating temperatures.
+        
+        Due to computational limits on available hardware, only one CPU and one heat sink were analyzed in detail.
+        
+        The simulation required a high mesh cell count to resolve the fine geometry of the heat sink fins, which significantly increased computational cost.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Future Improvements</h2>
+      <p class="reveal">While the project successfully demonstrated improved cooling through fan layout and fin orientation optimization, there are several potential avenues for future work. These potential opporunities for improvements include
+
+        evaluating the performance of more advanced heat sink designs, such as those incorporating heat pipes, or
+        
+        exploring liquid cooling solutions for higher thermal loads.
+        </p>
+    </section>
+
+
+    <p class="footer-note">© <span id="year"></span> Julien — Built with HTML, CSS & JavaScript</p>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+
+    const io=new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting){e.target.classList.add('is-visible');e.target.classList.remove('is-dim');}
+        else{e.target.classList.add('is-dim');}
+      }
+    },{threshold:.18});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Aurora effect: only red/magenta hues, subtle changes on scroll
+    const aurora=document.getElementById('aurora');
+    function onScroll(){
+      const max=(document.documentElement.scrollHeight-innerHeight)||1;
+      const t=Math.max(0,Math.min(1,scrollY/max));
+      const posY=40+20*Math.sin(t*2*Math.PI);
+      aurora.style.background=
+        `radial-gradient(45% 45% at 30% ${posY}%, hsla(340,90%,55%,0.12), transparent 70%),
+         radial-gradient(40% 40% at 70% ${60-posY/5}%, hsla(320,90%,60%,0.10), transparent 70%),
+         radial-gradient(50% 50% at 50% ${80-posY/4}%, hsla(350,100%,65%,0.08), transparent 70%)`;
+    }
+    addEventListener('scroll',onScroll,{passive:true});
+    onScroll();
+  </script>
+</body>
+</html>
